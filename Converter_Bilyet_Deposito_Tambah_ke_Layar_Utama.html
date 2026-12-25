@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="id">
+<head>
+<link rel="manifest" href="bilyet-deposito-manifest.json">
+<meta name="theme-color" content="#b91c1c">
+<style>
+#installAppBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:#b91c1c;color:#fff;font:600 13px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#installAppBtn:hover{background:#991b1b}
+.header-install-wrap{margin-left:auto;display:flex;align-items:center}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bilyet Deposito Converter</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--line:#e5e7eb;--text:#111827;--muted:#667085;--accent:#db3535;--accent2:#2563eb;--success:#15803d;--danger:#b91c1c;--soft:#eff6ff;--shadow:0 12px 35px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
+body{min-width:320px}
+button,input{font:inherit}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 34px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:18px;letter-spacing:-.2px}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;box-shadow:0 5px 14px rgba(37,99,235,.2)}
+.topbar-note{margin-left:auto;color:var(--muted);font-size:12px}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:34px 0 42px}
+.hero{margin-bottom:24px}.eyebrow{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:8px}.hero h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.7px}.hero p{max-width:760px;margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.card-head{padding:20px 22px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.card-title{font-size:15px;font-weight:750}.card-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.card-body{padding:22px}
+.dropzone{border:1.5px dashed #b8c2d1;border-radius:14px;background:#fafcff;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;transition:.18s ease}.dropzone:hover,.dropzone.drag{border-color:var(--accent2);background:var(--soft)}
+.drop-icon{width:50px;height:50px;margin:0 auto 13px;border-radius:13px;background:#eaf1ff;color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:18px}.drop-title{font-weight:750;font-size:15px}.drop-text{font-size:12px;color:var(--muted);margin:6px 0 15px}.pick{display:inline-flex;width:auto;align-items:center;justify-content:center;padding:10px 16px;border:0;border-radius:9px;background:var(--accent);color:#fff;text-align:center;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}.pick:hover{background:#1e40af}.pick input{display:none}
+.file-row{display:none;margin-top:13px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fafafa;align-items:center;gap:10px}.file-row.show{display:flex}.file-badge{width:30px;height:30px;border-radius:8px;background:#eef2ff;color:var(--accent);display:grid;place-items:center;font-size:10px;font-weight:800}.file-name{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-size{font-size:11px;color:var(--muted);margin-top:2px}
+.actions{display:flex;gap:10px;margin-top:15px}.primary{flex:1;border:0;border-radius:10px;padding:12px 15px;background:#111827;color:#fff;font-size:13px;font-weight:750;cursor:pointer;transition:.15s}.primary:hover:not(:disabled){background:#1f2937}.primary:disabled{opacity:.4;cursor:not-allowed}
+.status{min-height:42px;border-radius:10px;padding:11px 13px;background:#f8fafc;color:#475467;font-size:12px;line-height:1.5;display:flex;align-items:center}.status.ok{background:#f0fdf4;color:var(--success)}.status.err{background:#fef2f2;color:var(--danger)}
+.preview{margin-top:15px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:14px;font-size:11px;line-height:1.55;white-space:pre-wrap;overflow:auto;max-height:330px;color:#344054}
+.side-card+.side-card{margin-top:16px}.info-list{padding:5px 22px 18px}.info-item{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid #eef0f3}.info-item:last-child{border-bottom:0}.num{flex:0 0 24px;height:24px;border-radius:7px;background:#eef2ff;color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:800}.info-item strong{display:block;font-size:12px;margin-bottom:3px}.info-item span{font-size:11px;color:var(--muted);line-height:1.45}
+.notice{margin-top:16px;padding:14px 16px;border-radius:11px;background:#f8fafc;border:1px solid var(--line);font-size:11px;color:#667085;line-height:1.55}.notice strong{color:#344054}
+.footer{margin-top:25px;text-align:center;color:#98a2b3;font-size:10px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.topbar-note{display:none}.wrap{width:min(720px,calc(100% - 28px));padding-top:24px}.hero h1{font-size:26px}}
+@media(max-width:560px){.topbar{padding:0 16px}.wrap{width:calc(100% - 20px);padding:18px 0 28px}.topbar{height:62px}.hero{margin-bottom:16px}.hero h1{font-size:23px}.card-body{padding:16px}.card-head{padding:16px}.dropzone{min-height:205px;padding:20px}.actions{display:block}.primary{width:100%}.topbar-note{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">BD</div><div>Bilyet Deposito Converter</div></div>
+  <div class="topbar-note">Pemrosesan lokal di perangkat</div>
+<div class="header-install-wrap"><button id="installAppBtn" type="button">Tambah ke Layar Utama</button></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">PDF Converter</div>
+    <h1>Rapikan format Bilyet Deposito</h1>
+    <p>Ubah PDF hasil cetak PEGA CS yang tidak sesuai menjadi PDF dengan ukuran dan tata letak yang mengikuti format Kertas Bilyet Deposito. Semua proses berjalan langsung di browser.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><div><div class="card-title">Pilih dokumen</div><div class="card-sub">Masukkan file PDF yang ingin diperbaiki formatnya</div></div></div>
+      <div class="card-body">
+        <div class="dropzone" id="dropzone">
+          <div>
+            <div class="drop-icon">PDF</div>
+            <div class="drop-title">Tarik dan lepas file PDF di sini</div>
+            <div class="drop-text">atau pilih file dari komputer</div>
+            <label class="pick">Pilih File PDF<input id="file" type="file" accept="application/pdf,.pdf"></label>
+          </div>
+        </div>
+        <div class="file-row" id="fileRow"><div class="file-badge">PDF</div><div style="min-width:0"><div class="file-name" id="fileName"></div><div class="file-size" id="fileSize"></div></div></div>
+        <div class="actions"><button class="primary" id="save" disabled>Simpan PDF Hasil</button></div>
+        <div id="status" class="status" style="margin-top:15px">Belum ada file yang dipilih.</div>
+        <div id="preview" class="preview" style="display:none"></div>
+      </div>
+    </section>
+
+    <aside>
+      <section class="card side-card">
+        <div class="card-body">
+          <div class="card-title">Privasi dan penggunaan</div>
+          <div class="notice"><strong>100% lokal.</strong><br>
+File PDF hanya dibaca di memori browser. Tidak ada upload, server, API, CDN, atau koneksi internet yang diperlukan. File asli tidak diubah, hasil dibuat sebagai file PDF baru.
+</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+  <div class="footer">Create By IQBAL SEPTIANA CSSO THAMRIN &#x1F60E;</div>
+</main>
+</div>
+<script>
+!function(e){if("object"==typeof exports&&"undefined"!=typeof module)module.exports=e();else if("function"==typeof define&&define.amd)define([],e);else{("undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:this).pako=e()}}(function(){return function r(o,s,f){function l(t,e){if(!s[t]){if(!o[t]){var i="function"==typeof require&&require;if(!e&&i)return i(t,!0);if(d)return d(t,!0);var n=new Error("Cannot find module '"+t+"'");throw n.code="MODULE_NOT_FOUND",n}var a=s[t]={exports:{}};o[t][0].call(a.exports,function(e){return l(o[t][1][e]||e)},a,a.exports,r,o,s,f)}return s[t].exports}for(var d="function"==typeof require&&require,e=0;e<f.length;e++)l(f[e]);return l}({1:[function(e,t,i){"use strict";var n="undefined"!=typeof Uint8Array&&"undefined"!=typeof Uint16Array&&"undefined"!=typeof Int32Array;i.assign=function(e){for(var t,i,n=Array.prototype.slice.call(arguments,1);n.length;){var a=n.shift();if(a){if("object"!=typeof a)throw new TypeError(a+"must be non-object");for(var r in a)t=a,i=r,Object.prototype.hasOwnProperty.call(t,i)&&(e[r]=a[r])}}return e},i.shrinkBuf=function(e,t){return e.length===t?e:e.subarray?e.subarray(0,t):(e.length=t,e)};var a={arraySet:function(e,t,i,n,a){if(t.subarray&&e.subarray)e.set(t.subarray(i,i+n),a);else for(var r=0;r<n;r++)e[a+r]=t[i+r]},flattenChunks:function(e){var t,i,n,a,r,o;for(t=n=0,i=e.length;t<i;t++)n+=e[t].length;for(o=new Uint8Array(n),t=a=0,i=e.length;t<i;t++)r=e[t],o.set(r,a),a+=r.length;return o}},r={arraySet:function(e,t,i,n,a){for(var r=0;r<n;r++)e[a+r]=t[i+r]},flattenChunks:function(e){return[].concat.apply([],e)}};i.setTyped=function(e){e?(i.Buf8=Uint8Array,i.Buf16=Uint16Array,i.Buf32=Int32Array,i.assign(i,a)):(i.Buf8=Array,i.Buf16=Array,i.Buf32=Array,i.assign(i,r))},i.setTyped(n)},{}],2:[function(e,t,i){"use strict";var f=e("./common"),a=!0,r=!0;try{String.fromCharCode.apply(null,[0])}catch(e){a=!1}try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){r=!1}for(var l=new f.Buf8(256),n=0;n<256;n++)l[n]=252<=n?6:248<=n?5:240<=n?4:224<=n?3:192<=n?2:1;function d(e,t){if(t<65534&&(e.subarray&&r||!e.subarray&&a))return String.fromCharCode.apply(null,f.shrinkBuf(e,t));for(var i="",n=0;n<t;n++)i+=String.fromCharCode(e[n]);return i}l[254]=l[254]=1,i.string2buf=function(e){var t,i,n,a,r,o=e.length,s=0;for(a=0;a<o;a++)55296==(64512&(i=e.charCodeAt(a)))&&a+1<o&&56320==(64512&(n=e.charCodeAt(a+1)))&&(i=65536+(i-55296<<10)+(n-56320),a++),s+=i<128?1:i<2048?2:i<65536?3:4;for(t=new f.Buf8(s),a=r=0;r<s;a++)55296==(64512&(i=e.charCodeAt(a)))&&a+1<o&&56320==(64512&(n=e.charCodeAt(a+1)))&&(i=65536+(i-55296<<10)+(n-56320),a++),i<128?t[r++]=i:(i<2048?t[r++]=192|i>>>6:(i<65536?t[r++]=224|i>>>12:(t[r++]=240|i>>>18,t[r++]=128|i>>>12&63),t[r++]=128|i>>>6&63),t[r++]=128|63&i);return t},i.buf2binstring=function(e){return d(e,e.length)},i.binstring2buf=function(e){for(var t=new f.Buf8(e.length),i=0,n=t.length;i<n;i++)t[i]=e.charCodeAt(i);return t},i.buf2string=function(e,t){var i,n,a,r,o=t||e.length,s=new Array(2*o);for(i=n=0;i<o;)if((a=e[i++])<128)s[n++]=a;else if(4<(r=l[a]))s[n++]=65533,i+=r-1;else{for(a&=2===r?31:3===r?15:7;1<r&&i<o;)a=a<<6|63&e[i++],r--;1<r?s[n++]=65533:a<65536?s[n++]=a:(a-=65536,s[n++]=55296|a>>10&1023,s[n++]=56320|1023&a)}return d(s,n)},i.utf8border=function(e,t){var i;for((t=t||e.length)>e.length&&(t=e.length),i=t-1;0<=i&&128==(192&e[i]);)i--;return i<0?t:0===i?t:i+l[e[i]]>t?i:t}},{"./common":1}],3:[function(e,t,i){"use strict";t.exports=function(e,t,i,n){for(var a=65535&e|0,r=e>>>16&65535|0,o=0;0!==i;){for(i-=o=2e3<i?2e3:i;r=r+(a=a+t[n++]|0)|0,--o;);a%=65521,r%=65521}return a|r<<16|0}},{}],4:[function(e,t,i){"use strict";t.exports={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8}},{}],5:[function(e,t,i){"use strict";var s=function(){for(var e,t=[],i=0;i<256;i++){e=i;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[i]=e}return t}();t.exports=function(e,t,i,n){var a=s,r=n+i;e^=-1;for(var o=n;o<r;o++)e=e>>>8^a[255&(e^t[o])];return-1^e}},{}],6:[function(e,t,i){"use strict";t.exports=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1}},{}],7:[function(e,t,i){"use strict";t.exports=function(e,t){var i,n,a,r,o,s,f,l,d,c,u,h,b,m,w,k,_,g,v,p,x,y,S,E,Z;i=e.state,n=e.next_in,E=e.input,a=n+(e.avail_in-5),r=e.next_out,Z=e.output,o=r-(t-e.avail_out),s=r+(e.avail_out-257),f=i.dmax,l=i.wsize,d=i.whave,c=i.wnext,u=i.window,h=i.hold,b=i.bits,m=i.lencode,w=i.distcode,k=(1<<i.lenbits)-1,_=(1<<i.distbits)-1;e:do{b<15&&(h+=E[n++]<<b,b+=8,h+=E[n++]<<b,b+=8),g=m[h&k];t:for(;;){if(h>>>=v=g>>>24,b-=v,0===(v=g>>>16&255))Z[r++]=65535&g;else{if(!(16&v)){if(0==(64&v)){g=m[(65535&g)+(h&(1<<v)-1)];continue t}if(32&v){i.mode=12;break e}e.msg="invalid literal/length code",i.mode=30;break e}p=65535&g,(v&=15)&&(b<v&&(h+=E[n++]<<b,b+=8),p+=h&(1<<v)-1,h>>>=v,b-=v),b<15&&(h+=E[n++]<<b,b+=8,h+=E[n++]<<b,b+=8),g=w[h&_];i:for(;;){if(h>>>=v=g>>>24,b-=v,!(16&(v=g>>>16&255))){if(0==(64&v)){g=w[(65535&g)+(h&(1<<v)-1)];continue i}e.msg="invalid distance code",i.mode=30;break e}if(x=65535&g,b<(v&=15)&&(h+=E[n++]<<b,(b+=8)<v&&(h+=E[n++]<<b,b+=8)),f<(x+=h&(1<<v)-1)){e.msg="invalid distance too far back",i.mode=30;break e}if(h>>>=v,b-=v,(v=r-o)<x){if(d<(v=x-v)&&i.sane){e.msg="invalid distance too far back",i.mode=30;break e}if(S=u,(y=0)===c){if(y+=l-v,v<p){for(p-=v;Z[r++]=u[y++],--v;);y=r-x,S=Z}}else if(c<v){if(y+=l+c-v,(v-=c)<p){for(p-=v;Z[r++]=u[y++],--v;);if(y=0,c<p){for(p-=v=c;Z[r++]=u[y++],--v;);y=r-x,S=Z}}}else if(y+=c-v,v<p){for(p-=v;Z[r++]=u[y++],--v;);y=r-x,S=Z}for(;2<p;)Z[r++]=S[y++],Z[r++]=S[y++],Z[r++]=S[y++],p-=3;p&&(Z[r++]=S[y++],1<p&&(Z[r++]=S[y++]))}else{for(y=r-x;Z[r++]=Z[y++],Z[r++]=Z[y++],Z[r++]=Z[y++],2<(p-=3););p&&(Z[r++]=Z[y++],1<p&&(Z[r++]=Z[y++]))}break}}break}}while(n<a&&r<s);n-=p=b>>3,h&=(1<<(b-=p<<3))-1,e.next_in=n,e.next_out=r,e.avail_in=n<a?a-n+5:5-(n-a),e.avail_out=r<s?s-r+257:257-(r-s),i.hold=h,i.bits=b}},{}],8:[function(e,t,i){"use strict";var z=e("../utils/common"),R=e("./adler32"),N=e("./crc32"),O=e("./inffast"),C=e("./inftrees"),I=1,D=2,T=0,U=-2,F=1,n=852,a=592;function L(e){return(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24)}function r(){this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new z.Buf16(320),this.work=new z.Buf16(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}function o(e){var t;return e&&e.state?(t=e.state,e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=F,t.last=0,t.havedict=0,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new z.Buf32(n),t.distcode=t.distdyn=new z.Buf32(a),t.sane=1,t.back=-1,T):U}function s(e){var t;return e&&e.state?((t=e.state).wsize=0,t.whave=0,t.wnext=0,o(e)):U}function f(e,t){var i,n;return e&&e.state?(n=e.state,t<0?(i=0,t=-t):(i=1+(t>>4),t<48&&(t&=15)),t&&(t<8||15<t)?U:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=i,n.wbits=t,s(e))):U}function l(e,t){var i,n;return e?(n=new r,(e.state=n).window=null,(i=f(e,t))!==T&&(e.state=null),i):U}var d,c,u=!0;function H(e){if(u){var t;for(d=new z.Buf32(512),c=new z.Buf32(32),t=0;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(C(I,e.lens,0,288,d,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;C(D,e.lens,0,32,c,0,e.work,{bits:5}),u=!1}e.lencode=d,e.lenbits=9,e.distcode=c,e.distbits=5}function j(e,t,i,n){var a,r=e.state;return null===r.window&&(r.wsize=1<<r.wbits,r.wnext=0,r.whave=0,r.window=new z.Buf8(r.wsize)),n>=r.wsize?(z.arraySet(r.window,t,i-r.wsize,r.wsize,0),r.wnext=0,r.whave=r.wsize):(n<(a=r.wsize-r.wnext)&&(a=n),z.arraySet(r.window,t,i-n,a,r.wnext),(n-=a)?(z.arraySet(r.window,t,i-n,n,0),r.wnext=n,r.whave=r.wsize):(r.wnext+=a,r.wnext===r.wsize&&(r.wnext=0),r.whave<r.wsize&&(r.whave+=a))),0}i.inflateReset=s,i.inflateReset2=f,i.inflateResetKeep=o,i.inflateInit=function(e){return l(e,15)},i.inflateInit2=l,i.inflate=function(e,t){var i,n,a,r,o,s,f,l,d,c,u,h,b,m,w,k,_,g,v,p,x,y,S,E,Z=0,B=new z.Buf8(4),A=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];if(!e||!e.state||!e.output||!e.input&&0!==e.avail_in)return U;12===(i=e.state).mode&&(i.mode=13),o=e.next_out,a=e.output,f=e.avail_out,r=e.next_in,n=e.input,s=e.avail_in,l=i.hold,d=i.bits,c=s,u=f,y=T;e:for(;;)switch(i.mode){case F:if(0===i.wrap){i.mode=13;break}for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(2&i.wrap&&35615===l){B[i.check=0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0),d=l=0,i.mode=2;break}if(i.flags=0,i.head&&(i.head.done=!1),!(1&i.wrap)||(((255&l)<<8)+(l>>8))%31){e.msg="incorrect header check",i.mode=30;break}if(8!=(15&l)){e.msg="unknown compression method",i.mode=30;break}if(d-=4,x=8+(15&(l>>>=4)),0===i.wbits)i.wbits=x;else if(x>i.wbits){e.msg="invalid window size",i.mode=30;break}i.dmax=1<<x,e.adler=i.check=1,i.mode=512&l?10:12,d=l=0;break;case 2:for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(i.flags=l,8!=(255&i.flags)){e.msg="unknown compression method",i.mode=30;break}if(57344&i.flags){e.msg="unknown header flags set",i.mode=30;break}i.head&&(i.head.text=l>>8&1),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0)),d=l=0,i.mode=3;case 3:for(;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.head&&(i.head.time=l),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,B[2]=l>>>16&255,B[3]=l>>>24&255,i.check=N(i.check,B,4,0)),d=l=0,i.mode=4;case 4:for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.head&&(i.head.xflags=255&l,i.head.os=l>>8),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0)),d=l=0,i.mode=5;case 5:if(1024&i.flags){for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.length=l,i.head&&(i.head.extra_len=l),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0)),d=l=0}else i.head&&(i.head.extra=null);i.mode=6;case 6:if(1024&i.flags&&(s<(h=i.length)&&(h=s),h&&(i.head&&(x=i.head.extra_len-i.length,i.head.extra||(i.head.extra=new Array(i.head.extra_len)),z.arraySet(i.head.extra,n,r,h,x)),512&i.flags&&(i.check=N(i.check,n,h,r)),s-=h,r+=h,i.length-=h),i.length))break e;i.length=0,i.mode=7;case 7:if(2048&i.flags){if(0===s)break e;for(h=0;x=n[r+h++],i.head&&x&&i.length<65536&&(i.head.name+=String.fromCharCode(x)),x&&h<s;);if(512&i.flags&&(i.check=N(i.check,n,h,r)),s-=h,r+=h,x)break e}else i.head&&(i.head.name=null);i.length=0,i.mode=8;case 8:if(4096&i.flags){if(0===s)break e;for(h=0;x=n[r+h++],i.head&&x&&i.length<65536&&(i.head.comment+=String.fromCharCode(x)),x&&h<s;);if(512&i.flags&&(i.check=N(i.check,n,h,r)),s-=h,r+=h,x)break e}else i.head&&(i.head.comment=null);i.mode=9;case 9:if(512&i.flags){for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(l!==(65535&i.check)){e.msg="header crc mismatch",i.mode=30;break}d=l=0}i.head&&(i.head.hcrc=i.flags>>9&1,i.head.done=!0),e.adler=i.check=0,i.mode=12;break;case 10:for(;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}e.adler=i.check=L(l),d=l=0,i.mode=11;case 11:if(0===i.havedict)return e.next_out=o,e.avail_out=f,e.next_in=r,e.avail_in=s,i.hold=l,i.bits=d,2;e.adler=i.check=1,i.mode=12;case 12:if(5===t||6===t)break e;case 13:if(i.last){l>>>=7&d,d-=7&d,i.mode=27;break}for(;d<3;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}switch(i.last=1&l,d-=1,3&(l>>>=1)){case 0:i.mode=14;break;case 1:if(H(i),i.mode=20,6!==t)break;l>>>=2,d-=2;break e;case 2:i.mode=17;break;case 3:e.msg="invalid block type",i.mode=30}l>>>=2,d-=2;break;case 14:for(l>>>=7&d,d-=7&d;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if((65535&l)!=(l>>>16^65535)){e.msg="invalid stored block lengths",i.mode=30;break}if(i.length=65535&l,d=l=0,i.mode=15,6===t)break e;case 15:i.mode=16;case 16:if(h=i.length){if(s<h&&(h=s),f<h&&(h=f),0===h)break e;z.arraySet(a,n,r,h,o),s-=h,r+=h,f-=h,o+=h,i.length-=h;break}i.mode=12;break;case 17:for(;d<14;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(i.nlen=257+(31&l),l>>>=5,d-=5,i.ndist=1+(31&l),l>>>=5,d-=5,i.ncode=4+(15&l),l>>>=4,d-=4,286<i.nlen||30<i.ndist){e.msg="too many length or distance symbols",i.mode=30;break}i.have=0,i.mode=18;case 18:for(;i.have<i.ncode;){for(;d<3;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.lens[A[i.have++]]=7&l,l>>>=3,d-=3}for(;i.have<19;)i.lens[A[i.have++]]=0;if(i.lencode=i.lendyn,i.lenbits=7,S={bits:i.lenbits},y=C(0,i.lens,0,19,i.lencode,0,i.work,S),i.lenbits=S.bits,y){e.msg="invalid code lengths set",i.mode=30;break}i.have=0,i.mode=19;case 19:for(;i.have<i.nlen+i.ndist;){for(;k=(Z=i.lencode[l&(1<<i.lenbits)-1])>>>16&255,_=65535&Z,!((w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(_<16)l>>>=w,d-=w,i.lens[i.have++]=_;else{if(16===_){for(E=w+2;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(l>>>=w,d-=w,0===i.have){e.msg="invalid bit length repeat",i.mode=30;break}x=i.lens[i.have-1],h=3+(3&l),l>>>=2,d-=2}else if(17===_){for(E=w+3;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}d-=w,x=0,h=3+(7&(l>>>=w)),l>>>=3,d-=3}else{for(E=w+7;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}d-=w,x=0,h=11+(127&(l>>>=w)),l>>>=7,d-=7}if(i.have+h>i.nlen+i.ndist){e.msg="invalid bit length repeat",i.mode=30;break}for(;h--;)i.lens[i.have++]=x}}if(30===i.mode)break;if(0===i.lens[256]){e.msg="invalid code -- missing end-of-block",i.mode=30;break}if(i.lenbits=9,S={bits:i.lenbits},y=C(I,i.lens,0,i.nlen,i.lencode,0,i.work,S),i.lenbits=S.bits,y){e.msg="invalid literal/lengths set",i.mode=30;break}if(i.distbits=6,i.distcode=i.distdyn,S={bits:i.distbits},y=C(D,i.lens,i.nlen,i.ndist,i.distcode,0,i.work,S),i.distbits=S.bits,y){e.msg="invalid distances set",i.mode=30;break}if(i.mode=20,6===t)break e;case 20:i.mode=21;case 21:if(6<=s&&258<=f){e.next_out=o,e.avail_out=f,e.next_in=r,e.avail_in=s,i.hold=l,i.bits=d,O(e,u),o=e.next_out,a=e.output,f=e.avail_out,r=e.next_in,n=e.input,s=e.avail_in,l=i.hold,d=i.bits,12===i.mode&&(i.back=-1);break}for(i.back=0;k=(Z=i.lencode[l&(1<<i.lenbits)-1])>>>16&255,_=65535&Z,!((w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(k&&0==(240&k)){for(g=w,v=k,p=_;k=(Z=i.lencode[p+((l&(1<<g+v)-1)>>g)])>>>16&255,_=65535&Z,!(g+(w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}l>>>=g,d-=g,i.back+=g}if(l>>>=w,d-=w,i.back+=w,i.length=_,0===k){i.mode=26;break}if(32&k){i.back=-1,i.mode=12;break}if(64&k){e.msg="invalid literal/length code",i.mode=30;break}i.extra=15&k,i.mode=22;case 22:if(i.extra){for(E=i.extra;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.length+=l&(1<<i.extra)-1,l>>>=i.extra,d-=i.extra,i.back+=i.extra}i.was=i.length,i.mode=23;case 23:for(;k=(Z=i.distcode[l&(1<<i.distbits)-1])>>>16&255,_=65535&Z,!((w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(0==(240&k)){for(g=w,v=k,p=_;k=(Z=i.distcode[p+((l&(1<<g+v)-1)>>g)])>>>16&255,_=65535&Z,!(g+(w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}l>>>=g,d-=g,i.back+=g}if(l>>>=w,d-=w,i.back+=w,64&k){e.msg="invalid distance code",i.mode=30;break}i.offset=_,i.extra=15&k,i.mode=24;case 24:if(i.extra){for(E=i.extra;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.offset+=l&(1<<i.extra)-1,l>>>=i.extra,d-=i.extra,i.back+=i.extra}if(i.offset>i.dmax){e.msg="invalid distance too far back",i.mode=30;break}i.mode=25;case 25:if(0===f)break e;if(h=u-f,i.offset>h){if((h=i.offset-h)>i.whave&&i.sane){e.msg="invalid distance too far back",i.mode=30;break}h>i.wnext?(h-=i.wnext,b=i.wsize-h):b=i.wnext-h,h>i.length&&(h=i.length),m=i.window}else m=a,b=o-i.offset,h=i.length;for(f<h&&(h=f),f-=h,i.length-=h;a[o++]=m[b++],--h;);0===i.length&&(i.mode=21);break;case 26:if(0===f)break e;a[o++]=i.length,f--,i.mode=21;break;case 27:if(i.wrap){for(;d<32;){if(0===s)break e;s--,l|=n[r++]<<d,d+=8}if(u-=f,e.total_out+=u,i.total+=u,u&&(e.adler=i.check=i.flags?N(i.check,a,u,o-u):R(i.check,a,u,o-u)),u=f,(i.flags?l:L(l))!==i.check){e.msg="incorrect data check",i.mode=30;break}d=l=0}i.mode=28;case 28:if(i.wrap&&i.flags){for(;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(l!==(4294967295&i.total)){e.msg="incorrect length check",i.mode=30;break}d=l=0}i.mode=29;case 29:y=1;break e;case 30:y=-3;break e;case 31:return-4;case 32:default:return U}return e.next_out=o,e.avail_out=f,e.next_in=r,e.avail_in=s,i.hold=l,i.bits=d,(i.wsize||u!==e.avail_out&&i.mode<30&&(i.mode<27||4!==t))&&j(e,e.output,e.next_out,u-e.avail_out)?(i.mode=31,-4):(c-=e.avail_in,u-=e.avail_out,e.total_in+=c,e.total_out+=u,i.total+=u,i.wrap&&u&&(e.adler=i.check=i.flags?N(i.check,a,u,e.next_out-u):R(i.check,a,u,e.next_out-u)),e.data_type=i.bits+(i.last?64:0)+(12===i.mode?128:0)+(20===i.mode||15===i.mode?256:0),(0===c&&0===u||4===t)&&y===T&&(y=-5),y)},i.inflateEnd=function(e){if(!e||!e.state)return U;var t=e.state;return t.window&&(t.window=null),e.state=null,T},i.inflateGetHeader=function(e,t){var i;return e&&e.state?0==(2&(i=e.state).wrap)?U:((i.head=t).done=!1,T):U},i.inflateSetDictionary=function(e,t){var i,n=t.length;return e&&e.state?0!==(i=e.state).wrap&&11!==i.mode?U:11===i.mode&&R(1,t,n,0)!==i.check?-3:j(e,t,n,n)?(i.mode=31,-4):(i.havedict=1,T):U},i.inflateInfo="pako inflate (from Nodeca project)"},{"../utils/common":1,"./adler32":3,"./crc32":5,"./inffast":7,"./inftrees":9}],9:[function(e,t,i){"use strict";var I=e("../utils/common"),D=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0],T=[16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78],U=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0],F=[16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64];t.exports=function(e,t,i,n,a,r,o,s){var f,l,d,c,u,h,b,m,w,k=s.bits,_=0,g=0,v=0,p=0,x=0,y=0,S=0,E=0,Z=0,B=0,A=null,z=0,R=new I.Buf16(16),N=new I.Buf16(16),O=null,C=0;for(_=0;_<=15;_++)R[_]=0;for(g=0;g<n;g++)R[t[i+g]]++;for(x=k,p=15;1<=p&&0===R[p];p--);if(p<x&&(x=p),0===p)return a[r++]=20971520,a[r++]=20971520,s.bits=1,0;for(v=1;v<p&&0===R[v];v++);for(x<v&&(x=v),_=E=1;_<=15;_++)if(E<<=1,(E-=R[_])<0)return-1;if(0<E&&(0===e||1!==p))return-1;for(N[1]=0,_=1;_<15;_++)N[_+1]=N[_]+R[_];for(g=0;g<n;g++)0!==t[i+g]&&(o[N[t[i+g]]++]=g);if(0===e?(A=O=o,h=19):1===e?(A=D,z-=257,O=T,C-=257,h=256):(A=U,O=F,h=-1),_=v,u=r,S=g=B=0,d=-1,c=(Z=1<<(y=x))-1,1===e&&852<Z||2===e&&592<Z)return 1;for(;;){for(b=_-S,o[g]<h?(m=0,w=o[g]):o[g]>h?(m=O[C+o[g]],w=A[z+o[g]]):(m=96,w=0),f=1<<_-S,v=l=1<<y;a[u+(B>>S)+(l-=f)]=b<<24|m<<16|w|0,0!==l;);for(f=1<<_-1;B&f;)f>>=1;if(0!==f?(B&=f-1,B+=f):B=0,g++,0==--R[_]){if(_===p)break;_=t[i+o[g]]}if(x<_&&(B&c)!==d){for(0===S&&(S=x),u+=v,E=1<<(y=_-S);y+S<p&&!((E-=R[y+S])<=0);)y++,E<<=1;if(Z+=1<<y,1===e&&852<Z||2===e&&592<Z)return 1;a[d=B&c]=x<<24|y<<16|u-r|0}}return 0!==B&&(a[u+B]=_-S<<24|64<<16|0),s.bits=x,0}},{"../utils/common":1}],10:[function(e,t,i){"use strict";t.exports={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"}},{}],11:[function(e,t,i){"use strict";t.exports=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0}},{}],"/lib/inflate.js":[function(e,t,i){"use strict";var c=e("./zlib/inflate"),u=e("./utils/common"),h=e("./utils/strings"),b=e("./zlib/constants"),n=e("./zlib/messages"),a=e("./zlib/zstream"),r=e("./zlib/gzheader"),m=Object.prototype.toString;function o(e){if(!(this instanceof o))return new o(e);this.options=u.assign({chunkSize:16384,windowBits:0,to:""},e||{});var t=this.options;t.raw&&0<=t.windowBits&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(0<=t.windowBits&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),15<t.windowBits&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new a,this.strm.avail_out=0;var i=c.inflateInit2(this.strm,t.windowBits);if(i!==b.Z_OK)throw new Error(n[i]);if(this.header=new r,c.inflateGetHeader(this.strm,this.header),t.dictionary&&("string"==typeof t.dictionary?t.dictionary=h.string2buf(t.dictionary):"[object ArrayBuffer]"===m.call(t.dictionary)&&(t.dictionary=new Uint8Array(t.dictionary)),t.raw&&(i=c.inflateSetDictionary(this.strm,t.dictionary))!==b.Z_OK))throw new Error(n[i])}function s(e,t){var i=new o(t);if(i.push(e,!0),i.err)throw i.msg||n[i.err];return i.result}o.prototype.push=function(e,t){var i,n,a,r,o,s=this.strm,f=this.options.chunkSize,l=this.options.dictionary,d=!1;if(this.ended)return!1;n=t===~~t?t:!0===t?b.Z_FINISH:b.Z_NO_FLUSH,"string"==typeof e?s.input=h.binstring2buf(e):"[object ArrayBuffer]"===m.call(e)?s.input=new Uint8Array(e):s.input=e,s.next_in=0,s.avail_in=s.input.length;do{if(0===s.avail_out&&(s.output=new u.Buf8(f),s.next_out=0,s.avail_out=f),(i=c.inflate(s,b.Z_NO_FLUSH))===b.Z_NEED_DICT&&l&&(i=c.inflateSetDictionary(this.strm,l)),i===b.Z_BUF_ERROR&&!0===d&&(i=b.Z_OK,d=!1),i!==b.Z_STREAM_END&&i!==b.Z_OK)return this.onEnd(i),!(this.ended=!0);s.next_out&&(0!==s.avail_out&&i!==b.Z_STREAM_END&&(0!==s.avail_in||n!==b.Z_FINISH&&n!==b.Z_SYNC_FLUSH)||("string"===this.options.to?(a=h.utf8border(s.output,s.next_out),r=s.next_out-a,o=h.buf2string(s.output,a),s.next_out=r,s.avail_out=f-r,r&&u.arraySet(s.output,s.output,a,r,0),this.onData(o)):this.onData(u.shrinkBuf(s.output,s.next_out)))),0===s.avail_in&&0===s.avail_out&&(d=!0)}while((0<s.avail_in||0===s.avail_out)&&i!==b.Z_STREAM_END);return i===b.Z_STREAM_END&&(n=b.Z_FINISH),n===b.Z_FINISH?(i=c.inflateEnd(this.strm),this.onEnd(i),this.ended=!0,i===b.Z_OK):n!==b.Z_SYNC_FLUSH||(this.onEnd(b.Z_OK),!(s.avail_out=0))},o.prototype.onData=function(e){this.chunks.push(e)},o.prototype.onEnd=function(e){e===b.Z_OK&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=u.flattenChunks(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg},i.Inflate=o,i.inflate=s,i.inflateRaw=function(e,t){return(t=t||{}).raw=!0,s(e,t)},i.ungzip=s},{"./utils/common":1,"./utils/strings":2,"./zlib/constants":4,"./zlib/gzheader":6,"./zlib/inflate":8,"./zlib/messages":10,"./zlib/zstream":11}]},{},[])("/lib/inflate.js")});
+
+'use strict';
+
+/*
+  Standalone local PDF formatter.
+  Target layout: 612.2 x 874.94 pt, matching the supplied reference PDF.
+  The converter extracts the data from the source PDF, then rebuilds the page
+  with fixed positions. The OJK approval sentence is intentionally omitted.
+*/
+
+const TARGET={w:612.2,h:874.94};
+const POS=[
+ {account:[32.88,792.95],start:[175.75,792.95],end:[333.50,792.95],rate:[512.99,787.57],words:[76.25,763.92],idr:[394.16,763.56],term:[32.88,721.62],company:[32.88,681.65],address:[32.88,673.6],location:[32.88,665.54]},
+ {account:[32.88,557.14],start:[175.75,557.14],end:[333.50,557.28],rate:[513.67,551.59],words:[76.25,527.25],idr:[394.84,526.59],term:[32.88,484.94],company:[32.88,444.8],address:[32.88,436.8],location:[32.88,428.54]}
+];
+
+function latin1(bytes){let s='';const n=bytes.length;for(let i=0;i<n;i++)s+=String.fromCharCode(bytes[i]);return s}
+function bytesFromLatin1(s){const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a}
+function unescapePdfLiteral(s){let out='';for(let i=0;i<s.length;i++){let c=s[i];if(c!=='\\'){out+=c;continue}if(i+1>=s.length)break;let n=s[++i];if(n==='n')out+='\n';else if(n==='r')out+='\r';else if(n==='t')out+='\t';else if(n==='b')out+='\b';else if(n==='f')out+='\f';else if(n==='\\'||n==='('||n===')')out+=n;else if(/[0-7]/.test(n)){let oct=n;for(let k=0;k<2&&i+1<s.length&&/[0-7]/.test(s[i+1]);k++)oct+=s[++i];out+=String.fromCharCode(parseInt(oct,8));}else if(n==='\r'){if(s[i+1]==='\n')i++;}else out+=n;}return out}
+function hexBytes(s){s=s.replace(/\s/g,'');if(s.length%2)s+='0';const a=new Uint8Array(s.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(s.substr(i*2,2),16);return a}
+function refOf(s){const m=s.match(/(\d+)\s+(\d+)\s+R/);return m?m[1]+' '+m[2]:null}
+function objRef(n){return n+' 0'}
+
+async function inflate(bytes){
+  try{
+    if(typeof pako==='undefined' || typeof pako.inflate!=='function') throw new Error('Mesin pembuka kompresi tidak tersedia');
+    return pako.inflate(bytes);
+  }catch(e){throw new Error('Gagal membuka stream PDF terkompresi: '+(e?.message||e))}
+}
+
+function findLiteralStart(s,end){
+  let depth=0;
+  for(let i=end;i>=0;i--){
+    if(s[i]===')' && (i===0||s[i-1]!=='\\')){depth++;continue;}
+    if(s[i]==='(' && (i===0||s[i-1]!=='\\')){depth--;if(depth===0)return i;}
+  }
+  return -1;
+}
+
+function decodeWithMap(bytes,map){
+  if(!map||!map.size)return latin1(bytes);
+  let out='';
+  if(bytes.length%2===0){
+    for(let i=0;i<bytes.length;i+=2){const k=((bytes[i]<<8)|bytes[i+1]).toString(16).padStart(4,'0').toUpperCase();out+=map.get(k)??'�??';}
+  }else{
+    for(const b of bytes){const k=b.toString(16).padStart(2,'0').toUpperCase();out+=map.get(k)??String.fromCharCode(b);}
+  }
+  return out;
+}
+
+async function parsePdf(bytes){
+  const raw=latin1(bytes);
+  const objs=new Map();
+  const re=/(\d+)\s+(\d+)\s+obj\b/g;
+  let m;
+  while((m=re.exec(raw))){
+    const num=m[1];
+    const start=re.lastIndex;
+    const end=raw.indexOf('endobj',start);
+    if(end<0) continue;
+    objs.set(num,raw.slice(start,end));
+    re.lastIndex=end+6;
+  }
+  if(!objs.size) throw new Error('Bukan PDF yang dapat dibaca.');
+  const cache=new Map();
+  async function streamData(num){
+    const key='stream:'+num;
+    if(cache.has(key)) return cache.get(key);
+    const o=objs.get(String(num));
+    if(o==null) throw new Error('Objek PDF hilang: '+num);
+    const sm=o.indexOf('stream');
+    if(sm<0){const z=new Uint8Array();cache.set(key,z);return z;}
+    let st=sm+6;
+    if(o[st]==='\r'&&o[st+1]==='\n') st+=2;
+    else if(o[st]==='\n'||o[st]==='\r') st++;
+    const en=o.indexOf('endstream',st);
+    if(en<0) throw new Error('Stream PDF rusak.');
+    let data=bytesFromLatin1(o.slice(st,en));
+    if(/\/Filter\s*\/FlateDecode/.test(o)) data=await inflate(data);
+    cache.set(key,data);
+    return data;
+  }
+  function objBody(num){return objs.get(String(num))||'';}
+  function getDictRef(body,key){
+    const q=body.match(new RegExp('\\/'+key+'\\s+(\\d+)\\s+(\\d+)\\s+R'));
+    return q?q[1]:null;
+  }
+  function getDictInline(body,key){
+    const q=body.match(new RegExp('\\/'+key+'\\s*<<([\\s\\S]*?)>>'));
+    return q?q[1]:null;
+  }
+  const cmapCache=new Map();
+  async function cmapFor(fontNum){
+    if(cmapCache.has(fontNum)) return cmapCache.get(fontNum);
+    const map=new Map();
+    const tu=getDictRef(objBody(fontNum),'ToUnicode');
+    if(!tu){cmapCache.set(fontNum,map);return map;}
+    const txt=latin1(await streamData(tu));
+    let x;
+    const bc=/beginbfchar([\s\S]*?)endbfchar/g;
+    while((x=bc.exec(txt))){
+      for(const line of x[1].split(/\r?\n/)){
+        const q=line.match(/<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>/);
+        if(q) map.set(q[1].toUpperCase(),String.fromCodePoint(parseInt(q[2],16)));
+      }
+    }
+    const br=/beginbfrange([\s\S]*?)endbfrange/g;
+    while((x=br.exec(txt))){
+      for(const line of x[1].split(/\r?\n/)){
+        let q=line.match(/<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>/);
+        if(q){
+          const a=parseInt(q[1],16), z=parseInt(q[2],16), u=parseInt(q[3],16);
+          for(let c=a;c<=z;c++) map.set(c.toString(16).padStart(q[1].length,'0').toUpperCase(),String.fromCodePoint(u+c-a));
+          continue;
+        }
+        q=line.match(/<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>\s+\[([^\]]+)\]/);
+        if(q){
+          const a=parseInt(q[1],16), z=parseInt(q[2],16), arr=[...q[3].matchAll(/<([0-9A-Fa-f]+)>/g)];
+          for(let c=a;c<=z&&c-a<arr.length;c++) map.set(c.toString(16).padStart(q[1].length,'0').toUpperCase(),String.fromCodePoint(parseInt(arr[c-a][1],16)));
+        }
+      }
+    }
+    cmapCache.set(fontNum,map);return map;
+  }
+  function parsePdfStringAt(s,i){
+    if(s[i]==='('){
+      let j=i+1,depth=1,out='';
+      while(j<s.length&&depth){
+        const c=s[j];
+        if(c==='\\'){out+='\\'+(s[j+1]||'');j+=2;continue;}
+        if(c==='(')depth++;
+        else if(c===')'){depth--;if(!depth){j++;break;}}
+        out+=c;j++;
+      }
+      return {raw:out,next:j,type:'lit'};
+    }
+    if(s[i]==='<'){let j=s.indexOf('>',i+1);if(j<0)j=s.length-1;return {raw:s.slice(i+1,j),next:j+1,type:'hex'};}
+    return null;
+  }
+  async function extractContent(contentNum,fonts){
+    const txt=latin1(await streamData(contentNum));
+    const blocks=[];
+    const btRe=/BT([\s\S]*?)ET/g;
+    let bm;
+    while((bm=btRe.exec(txt))){
+      const b=bm[1];
+      let font=null,size=10,x=0,y=0;
+      let mm=b.match(/\/([A-Za-z0-9]+)\s+([\d.]+)\s+Tf/);
+      if(mm){font=mm[1];size=parseFloat(mm[2]);}
+      mm=b.match(/(?:1\s+0\s+0\s+-1\s+|1\s+0\s+0\s+1\s+)?(-?[\d.]+)\s+(-?[\d.]+)\s+Tm/);
+      if(mm){x=parseFloat(mm[1]);y=parseFloat(mm[2]);}
+      else {mm=b.match(/(-?[\d.]+)\s+(-?[\d.]+)\s+Td/);if(mm){x=parseFloat(mm[1]);y=parseFloat(mm[2]);}}
+      let text='';
+      let i=0;
+      while(i<b.length){
+        const pos=b.indexOf('Tj',i), posA=b.indexOf('TJ',i);
+        const p=pos<0?posA:(posA<0?pos:Math.min(pos,posA));
+        if(p<0) break;
+        let q=p-1;while(q>=0&&/\s/.test(b[q]))q--;
+        if(q<0){i=p+2;continue;}
+        if(b[q]===']'){
+          const a=b.lastIndexOf('[',q);
+          if(a>=0){
+            const arr=b.slice(a+1,q);let z=0;
+            while(z<arr.length){
+              while(z<arr.length&&/\s/.test(arr[z]))z++;
+              if(z>=arr.length)break;
+              const ps=parsePdfStringAt(arr,z);
+              if(ps){
+                const by=ps.type==='hex'?hexBytes(ps.raw):bytesFromLatin1(unescapePdfLiteral(ps.raw));
+                text+=decodeWithMap(by,fonts[font]?.cmap);z=ps.next;
+              }else{
+                const sp=arr.slice(z).match(/^[+-]?[\d.]+/);if(sp)z+=sp[0].length;else z++;
+              }
+            }
+          }
+        }else{
+          let st=-1;
+          if(b[q]===')') st=findLiteralStart(b,q);
+          else if(b[q]==='>') st=b.lastIndexOf('<',q);
+          const ps=st>=0?parsePdfStringAt(b,st):null;
+          if(ps){
+            const by=ps.type==='hex'?hexBytes(ps.raw):bytesFromLatin1(unescapePdfLiteral(ps.raw));
+            text+=decodeWithMap(by,fonts[font]?.cmap);
+          }
+        }
+        i=p+2;
+      }
+      text=text.replace(/\s+/g,' ').trim();
+      if(text)blocks.push({x,y,size,text,font});
+    }
+    return blocks;
+  }
+  const pages=[];
+  for(const [num,body] of objs){
+    if(!/\/Type\s*\/Page\b/.test(body))continue;
+    const c=getDictRef(body,'Contents');if(!c)continue;
+    const resRef=getDictRef(body,'Resources');
+    const res=resRef?objBody(resRef):'';
+    const fonts={};
+    const fr=resRef?(getDictInline(res,'Font')||''):(body.match(/\/Font\s*<<([\s\S]*?)>>/)?.[1]||'');
+    const fre=/\/([A-Za-z0-9]+)\s+(\d+)\s+(\d+)\s+R/g;let fm;
+    while((fm=fre.exec(fr))){fonts[fm[1]]={num:fm[2],cmap:await cmapFor(fm[2])};}
+    const cb=objBody(c);let contentNums=[c];
+    const ar=cb.match(/\/Contents\s*\[([\s\S]*?)\]/);
+    if(ar) contentNums=[...ar[1].matchAll(/(\d+)\s+(\d+)\s+R/g)].map(q=>q[1]);
+    let blocks=[];for(const cn of contentNums)blocks=blocks.concat(await extractContent(cn,fonts));
+    pages.push(blocks);
+  }
+  return pages;
+}
+
+function clean(s){return (s||'').replace(/\s+/g,' ').trim()}
+function normalizeDate(s){
+  s=clean(s);
+  const m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+  if(m){const months={JAN:'01',FEB:'02',MAR:'03',APR:'04',MAY:'05',JUN:'06',JUL:'07',AUG:'08',SEP:'09',OCT:'10',NOV:'11',DEC:'12'};return String(m[1]).padStart(2,'0')+'/'+(months[m[2].toUpperCase()]||m[2])+'/'+m[3];}
+  const q=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  return q?String(q[1]).padStart(2,'0')+'/'+String(q[2]).padStart(2,'0')+'/'+q[3]:s;
+}
+function groupCopy(blocks, account, accounts){
+  const rows=[];
+  for(const b of blocks){
+    let row=rows.find(r=>Math.abs(r.y-b.y)<2.5);
+    if(!row){row={y:b.y,items:[]};rows.push(row);}
+    row.items.push(b);
+  }
+  for(const r of rows){r.items.sort((a,b)=>a.x-b.x);r.text=clean(r.items.map(i=>i.text).join(' '));}
+  const top=rows.find(r=>Math.abs(r.y-account.y)<3);
+  const topItems=top?.items||[];
+  const accountText=topItems.find(i=>/^09\d{8,}$/.test(clean(i.text)))?.text||'';
+  const dates=topItems.map(i=>i.text).filter(t=>/\d{1,2}\s+[A-Z]{3}\s+\d{4}|\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}/i.test(t)).map(normalizeDate);
+  const rate=topItems.find(i=>/^\d+(?:\.\d+)?$/.test(i.text)&&i.text.length<=6)?.text||'';
+  const termRows=rows.filter(r=>/^TIME DEPOSIT\b/i.test(r.text));
+  const termRow=termRows.sort((a,b)=>Math.abs(a.y-account.y)-Math.abs(b.y-account.y))[0];
+  if(!termRow) return {account:clean(accountText),start:dates[0]||'',end:dates[1]||'',rate,words:'',idr:'',term:'',company:'',address:'',location:'',_y:account.y};
+  const nextTerm=termRows.filter(r=>r!==termRow).sort((a,b)=>Math.abs(a.y-termRow.y)-Math.abs(b.y-termRow.y))[0];
+  const dir=termRow.y>=account.y?1:-1;
+  const boundary=nextTerm?termRow.y + dir*(Math.abs(nextTerm.y-termRow.y)/2):termRow.y+dir*250;
+  const inCopy=r=>dir===1?(r.y>=Math.min(account.y,termRow.y)-2&&r.y<=boundary):(r.y<=Math.max(account.y,termRow.y)+2&&r.y>=boundary);
+  const cr=rows.filter(inCopy);
+  const idrRow=cr.find(r=>/\bIDR\b/i.test(r.text));
+  const loAmt=Math.min(account.y,termRow.y),hiAmt=Math.max(account.y,termRow.y);
+  const amountItems=cr.flatMap(r=>r.items).filter(i=>i.y>loAmt&&i.y<hiAmt&&!/\bIDR\b/i.test(i.text));
+  const words=clean(amountItems.map(i=>i.text).join(' '));
+  const locationRow=cr.find(r=>/\|\s*[A-Z]/i.test(r.text));
+  const identityRows=cr.filter(r=>{if(r===termRow||r===locationRow||r.y===account.y||r.y===idrRow?.y)return false;if(!locationRow)return false;return dir===1?(r.y>termRow.y&&r.y<locationRow.y):(r.y<termRow.y&&r.y>locationRow.y);});
+  identityRows.sort((a,b)=>dir*(a.y-b.y));
+  let company='',address='';
+  if(identityRows.length){company=identityRows[0].text;if(identityRows.length>1)address=identityRows[1].text;}
+  return {account:clean(accountText),start:dates[0]||'',end:dates[1]||'',rate,words,idr:clean(idrRow?.text||''),term:clean(termRow.text),company:clean(company),address:clean(address),location:clean(locationRow?.text||''),_y:account.y};
+}
+
+function extractRecords(pageBlocks){
+  const accounts=pageBlocks.filter(b=>/^09\d{8,}$/.test(clean(b.text))).sort((a,b)=>a.y-b.y);
+  const records=[];
+  for(const a of accounts){
+    if(records.some(r=>Math.abs(r._y-a.y)<20))continue;
+    records.push(groupCopy(pageBlocks,a,accounts));
+  }
+  return records.slice(0,2);
+}
+
+function esc(s){return String(s??'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function width(s,size){return s.length*size*0.52}
+function fitSize(s,max,size){if(!s)return size;return Math.max(6.5,Math.min(size,size*max/Math.max(width(s,size),1)))}
+function textOp(x,y,s,size){return `BT /F1 ${size.toFixed(2)} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${esc(s)}) Tj ET\n`}
+function buildPage(records){
+  let c='q\n';
+  records.forEach((r,idx)=>{const p=POS[idx]||POS[0];
+    c+=textOp(p.account[0],p.account[1],r.account,10);
+    c+=textOp(p.start[0],p.start[1],r.start,10);
+    c+=textOp(p.end[0],p.end[1],r.end,10);
+    c+=textOp(p.rate[0],p.rate[1],r.rate,9);
+    c+=textOp(p.words[0],p.words[1],r.words,fitSize(r.words,300,9));
+    c+=textOp(p.idr[0],p.idr[1],r.idr,9);
+    c+=textOp(p.term[0],p.term[1],r.term,10);
+    c+=textOp(p.company[0],p.company[1],r.company,fitSize(r.company,520,8));
+    if(r.address)c+=textOp(p.address[0],p.address[1],r.address,fitSize(r.address,520,8));
+    c+=textOp(p.location[0],p.location[1],r.location,8);
+  });
+  c+='Q\n';
+  return c;
+}
+function makePdf(allPages){
+  const objs=[];const add=x=>{objs.push(x);return objs.length};
+  const catalog=add('');const pages=add('');const font=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');const pageRefs=[];
+  for(const records of allPages){const stream=buildPage(records);const streamObj=add(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);const pageObj=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${TARGET.w} ${TARGET.h}] /Resources << /Font << /F1 ${font} 0 R >> >> /Contents ${streamObj} 0 R >>`);pageRefs.push(pageObj)}
+  objs[catalog-1]=`<< /Type /Catalog /Pages 2 0 R >>`;objs[pages-1]=`<< /Type /Pages /Kids [${pageRefs.map(n=>n+' 0 R').join(' ')}] /Count ${pageRefs.length} >>`;
+  let pdf='%PDF-1.4\n%1234\n';const offs=[0];for(let i=0;i<objs.length;i++){offs[i+1]=pdf.length;pdf+=(i+1)+' 0 obj\n'+objs[i]+'\nendobj\n'}const xref=pdf.length;pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';for(let i=1;i<=objs.length;i++)pdf+=String(offs[i]).padStart(10,'0')+' 00000 n \n';pdf+=`trailer\n<< /Size ${objs.length+1} /Root ${catalog} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new TextEncoder().encode(pdf);
+}
+
+let resultBlob=null;let resultName='format_benar.pdf';
+const fileEl=document.getElementById('file'),statusEl=document.getElementById('status'),previewEl=document.getElementById('preview'),saveEl=document.getElementById('save'),dropzone=document.getElementById('dropzone'),fileRow=document.getElementById('fileRow'),fileNameEl=document.getElementById('fileName'),fileSizeEl=document.getElementById('fileSize');
+fileEl.addEventListener('change',async()=>{const f=fileEl.files?.[0];if(!f)return;resultBlob=null;saveEl.disabled=true;previewEl.style.display='none';fileRow.classList.add('show');fileNameEl.textContent=f.name;fileSizeEl.textContent=`${(f.size/1024).toFixed(1)} KB`;statusEl.className='status';statusEl.textContent='Memproses PDF di perangkat...';
+  try{const bytes=new Uint8Array(await f.arrayBuffer());const pages=await parsePdf(bytes);if(!pages.length)throw new Error('Tidak menemukan halaman PDF.');const all=[];let shown=[];for(const blocks of pages){const rec=extractRecords(blocks);if(rec.length){all.push(rec);shown.push(...rec)}}if(!all.length)throw new Error('Data utama tidak ditemukan. Pastikan PDF adalah format dokumen yang sama.');
+    resultBlob=new Blob([makePdf(all)],{type:'application/pdf'});resultName=f.name.replace(/\.pdf$/i,'')+'_format_benar.pdf';saveEl.disabled=false;statusEl.className='status ok';statusEl.textContent=`Selesai. ${all.length} halaman berhasil diproses dan siap disimpan.`;
+    previewEl.style.display='block';previewEl.textContent=shown.map((r,i)=>`Salinan ${i+1}\nRekening: ${r.account}\nTanggal: ${r.start} - ${r.end}\nRate: ${r.rate}\nNominal: ${r.words} | ${r.idr}\nJenis: ${r.term}\nPerusahaan: ${r.company}\nAlamat: ${r.address}\nWilayah: ${r.location}`).join('\n\n');
+  }catch(e){statusEl.className='status err';statusEl.textContent='Gagal: '+e.message;console.error(e)}});['dragenter','dragover'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.add('drag')}));['dragleave','drop'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.remove('drag')}));dropzone.addEventListener('drop',e=>{const f=e.dataTransfer.files?.[0];if(!f||f.type!=='application/pdf')return;const dt=new DataTransfer();dt.items.add(f);fileEl.files=dt.files;fileEl.dispatchEvent(new Event('change'))});
+saveEl.addEventListener('click',()=>{if(!resultBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(resultBlob);a.download=resultName;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
+</script>
+
+<script>
+(function(){
+  let deferredPrompt=null;
+  const btn=document.getElementById('installAppBtn');
+  if(!btn) return;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+    btn.style.display='inline-flex';
+  });
+  window.addEventListener('appinstalled',function(){
+    deferredPrompt=null;
+    btn.style.display='none';
+  });
+  btn.addEventListener('click',async function(){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      try{await deferredPrompt.userChoice;}catch(e){}
+      deferredPrompt=null;
+      return;
+    }
+    if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true){ return; }
+    alert('Tambah ke Layar Utama belum tersedia di halaman ini. Buka file ini melalui HTTPS atau localhost agar Chrome dapat memasang aplikasi.');
+  });
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+    navigator.serviceWorker.register('./bilyet-deposito-sw.js').catch(function(){});
+  }
+})();
+</script>
+
+<style>
+#homeInstallModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;align-items:center;justify-content:center;font-family:Arial,sans-serif}
+#homeInstallModal .box{width:min(380px,calc(100% - 32px));background:#fff;border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2);color:#222}
+#homeInstallModal h3{margin:0 0 10px;font-size:18px}
+#homeInstallModal p{margin:8px 0;font-size:14px;line-height:1.5;color:#555}
+#homeInstallModal button{margin-top:14px;width:100%;height:40px;border:0;border-radius:7px;background:#b91c1c;color:#fff;font-weight:600;cursor:pointer}
+</style>
+<div id="homeInstallModal"><div class="box"><h3>Tambah ke Layar Utama</h3><p>Jika Chrome menampilkan pilihan instalasi, tekan <b>Install</b>.</p><p>Jika pilihan tidak muncul, buka menu Chrome <b>⋮</b> lalu pilih <b>Tambahkan ke layar utama</b>.</p><button id="closeHomeInstall">Tutup</button></div></div>
+<script>
+(function(){
+  let deferredPrompt=null;
+  const btn=document.getElementById('installAppBtn');
+  const modal=document.getElementById('homeInstallModal');
+  const close=document.getElementById('closeHomeInstall');
+  if(!btn)return;
+  btn.textContent='Tambah ke Layar Utama';
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferredPrompt=e;
+  });
+  btn.addEventListener('click',async function(){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      try{await deferredPrompt.userChoice;}catch(e){}
+      deferredPrompt=null;
+    }else if(window.matchMedia('(display-mode: standalone)').matches){
+      return;
+    }else{
+      modal.style.display='flex';
+    }
+  });
+  close.addEventListener('click',function(){modal.style.display='none';});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.style.display='none';});
+})();
+</script>
+
+</body>
+</html>
